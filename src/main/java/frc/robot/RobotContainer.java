@@ -16,6 +16,8 @@ import frc.robot.subsystems.ObjectDetection;
 import frc.robot.subsystems.drivetrain.Drivetrain;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.*;
+import static edu.wpi.first.units.Units.*;
+
 
 public class RobotContainer {
     private final SendableChooser<Command> autoChooser;
@@ -47,6 +49,10 @@ public class RobotContainer {
         joystick1.button(2).whileTrue(drivetrain.sysIdDynamic(Direction.kReverse));
         joystick1.button(3).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
         joystick1.button(4).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
+
+        joystick.y().onTrue((elevator.setPositionCommand(Constants.Elevator.MAX_POSITION)));
+        joystick.a().onTrue((elevator.setPositionCommand(Constants.Elevator.MIN_POSITION)));
+
     }
 
     public Command getAutonomousCommand() {
